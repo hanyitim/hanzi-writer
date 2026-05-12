@@ -109,4 +109,58 @@ describe('HanziWriterRenderer', () => {
 
     expect((target.node.getContext('2d') as any).__getEvents()).toMatchSnapshot();
   });
+
+  it('uses drawingWidth for rendered user stroke width', () => {
+    const charProps = {
+      opacity: 0.7,
+      strokes: {
+        0: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+        1: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+      },
+    };
+
+    const props: RenderStateObject = {
+      options: {
+        drawingWidth: 7,
+        drawingFadeDuration: 400,
+        drawingColor: { r: 255, g: 255, b: 0, a: 0.1 },
+        strokeColor: { r: 255, g: 100, b: 10, a: 0.9 },
+        radicalColor: { r: 0, g: 100, b: 10, a: 1 },
+        outlineColor: { r: 255, g: 150, b: 100, a: 0.7 },
+        highlightColor: { r: 0, g: 0, b: 255, a: 1 },
+      },
+      character: {
+        outline: charProps,
+        main: charProps,
+        highlight: charProps,
+      },
+      userStrokes: {
+        17: {
+          points: [
+            { x: 0, y: 0 },
+            { x: 1, y: 3 },
+          ],
+          opacity: 0.9,
+        },
+      },
+    };
+
+    const renderer = new HanziWriterRenderer(char, positioner);
+    renderer.mount(target);
+    renderer.render(props);
+
+    const events = (target.node.getContext('2d') as any).__getEvents();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: 'lineWidth',
+        props: expect.objectContaining({ value: 7 }),
+      }),
+    );
+  });
 });

@@ -80,4 +80,54 @@ describe('HanziWriterRenderer', () => {
     expect(Object.keys(renderer._userStrokeRenderers)).toEqual([]);
     expect(document.querySelectorAll('svg > g > path').length).toBe(0);
   });
+
+  it('uses drawingWidth for rendered user stroke width', () => {
+    const charProps = {
+      opacity: 0.7,
+      strokes: {
+        0: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+        1: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+      },
+    };
+
+    const props: RenderStateObject = {
+      options: {
+        drawingWidth: 6,
+        drawingColor: { r: 20, g: 30, b: 40, a: 0.8 },
+        highlightColor: { r: 255, g: 255, b: 255, a: 1 },
+        strokeColor: { r: 255, g: 255, b: 255, a: 1 },
+        radicalColor: { r: 255, g: 255, b: 255, a: 1 },
+        outlineColor: { r: 255, g: 255, b: 255, a: 1 },
+        drawingFadeDuration: 400,
+      },
+      character: {
+        outline: charProps,
+        main: charProps,
+        highlight: charProps,
+      },
+      userStrokes: {
+        17: {
+          points: [
+            { x: 0, y: 0 },
+            { x: 1, y: 3 },
+          ],
+          opacity: 0.9,
+        },
+      },
+    };
+
+    const renderer = new HanziWriterRenderer(char, positioner);
+    renderer.mount(target);
+    renderer.render(props);
+
+    const userStroke = document.querySelector('svg > g > path');
+    expect(userStroke?.getAttribute('stroke-width')).toBe('6');
+    expect(userStroke?.getAttribute('stroke')).toBe('rgba(20,30,40,0.8)');
+  });
 });
