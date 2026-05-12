@@ -1323,7 +1323,7 @@ describe('HanziWriter', () => {
 
   describe('option defaults', () => {
     it('works with legacy strokeAnimationDuration and strokeHighlightDuration if present', () => {
-      const writer = HanziWriter.create('target', '人', {
+      const writer = new HanziWriter(document.createElement('div'), {
         strokeAnimationDuration: 1000,
         strokeHighlightDuration: 250,
       });
@@ -1332,13 +1332,47 @@ describe('HanziWriter', () => {
     });
 
     it('sets highlightCompleteColor to highlightColor if not explicitly set', () => {
-      const writer = HanziWriter.create('target', '人', { highlightColor: '#ABC' });
+      const writer = new HanziWriter(document.createElement('div'), {
+        highlightColor: '#ABC',
+      });
       expect(writer._options.highlightCompleteColor).toBe('#ABC');
     });
 
     it('sets highlightCompleteColor to the default highilghtColor if none is passed', () => {
-      const writer = HanziWriter.create('target', '人');
+      const writer = new HanziWriter(document.createElement('div'));
       expect(writer._options.highlightCompleteColor).toBe('#AAF');
+    });
+
+    it('resolves preset writingStyle values into concrete options', () => {
+      const writer = new HanziWriter(document.createElement('div'), {
+        writingStyle: 'hardPenKids',
+      });
+
+      expect(writer._options.strokeColor).toBe('#4B5563');
+      expect(writer._options.radicalColor).toBe('#2563EB');
+      expect(writer._options.highlightColor).toBe('#F59E0B');
+      expect(writer._options.highlightCompleteColor).toBe('#F59E0B');
+      expect(writer._options.outlineColor).toBe('#D1D5DB');
+      expect(writer._options.drawingColor).toBe('#111827');
+      expect(writer._options.drawingWidth).toBe(6);
+      expect(writer._options.strokeWidth).toBe(2.5);
+      expect(writer._options.outlineWidth).toBe(2.5);
+    });
+
+    it('lets explicit options override writingStyle preset values', () => {
+      const writer = new HanziWriter(document.createElement('div'), {
+        writingStyle: {
+          preset: 'hardPenStandard',
+          drawingWidth: 7,
+          outlineColor: '#ABCDEF',
+          strokeColor: '#123456',
+        },
+      });
+
+      expect(writer._options.drawingWidth).toBe(7);
+      expect(writer._options.outlineColor).toBe('#ABCDEF');
+      expect(writer._options.strokeColor).toBe('#123456');
+      expect(writer._options.highlightColor).toBe('#5C86FF');
     });
   });
 });
