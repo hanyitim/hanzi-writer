@@ -86,6 +86,34 @@ describe('CharacterRenderer', () => {
     });
   });
 
+  it('uses strokeWidth for character stroke rendering', () => {
+    const props = {
+      strokeColor: { r: 120, g: 17, b: 101, a: 0.3 },
+      radicalColor: null,
+      strokeWidth: 18,
+      opacity: 0.7,
+      strokes: {
+        0: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+        1: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+      },
+    };
+
+    const charRenderer = new CharacterRenderer(char);
+    charRenderer.mount(target);
+    charRenderer.render(props);
+
+    const subCanvas = target.svg.childNodes[1];
+    subCanvas.childNodes.forEach((node) => {
+      expect(node.getAttribute('stroke-width')).toBe('18');
+    });
+  });
+
   it('sets display: none if opacity is 0', () => {
     const props1 = {
       strokeColor: { r: 101, g: 101, b: 101, a: 1 },

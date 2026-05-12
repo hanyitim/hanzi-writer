@@ -73,7 +73,7 @@ Array [
   },
   Object {
     "props": Object {
-      "value": 200,
+      "value": 2,
     },
     "transform": Array [
       1,
@@ -787,7 +787,7 @@ Array [
   },
   Object {
     "props": Object {
-      "value": 200,
+      "value": 2,
     },
     "transform": Array [
       1,

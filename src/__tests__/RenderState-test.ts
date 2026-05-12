@@ -12,6 +12,7 @@ const opts = {
   drawingColor: '#333',
   drawingFadeDuration: 300,
   drawingWidth: 4,
+  strokeWidth: 3,
   outlineWidth: 2,
   showCharacter: true,
   showOutline: false,
@@ -25,6 +26,8 @@ describe('RenderState', () => {
       options: {
         drawingFadeDuration: 300,
         drawingWidth: 4,
+        strokeWidth: 3,
+        outlineWidth: 2,
         drawingColor: { r: 51, g: 51, b: 51, a: 1 },
         strokeColor: { r: 85, g: 85, b: 85, a: 1 },
         radicalColor: { r: 17, g: 34, b: 51, a: 1 },

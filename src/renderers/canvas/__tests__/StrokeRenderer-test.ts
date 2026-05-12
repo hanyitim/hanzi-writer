@@ -25,6 +25,25 @@ describe('StrokeRenderer', () => {
     expect(ctx.__getEvents()).toMatchSnapshot();
   });
 
+  it('uses strokeWidth for canvas stroke rendering', () => {
+    const props = {
+      strokeColor: { r: 12, g: 101, b: 20, a: 0.3 },
+      radicalColor: null,
+      strokeWidth: 16,
+      opacity: 0.7,
+      displayPortion: 0.4,
+    };
+    const renderer = new StrokeRenderer(char.strokes[0]);
+    renderer.render(ctx, props);
+
+    expect(ctx.__getEvents()).toContainEqual(
+      expect.objectContaining({
+        type: 'lineWidth',
+        props: expect.objectContaining({ value: 16 }),
+      }),
+    );
+  });
+
   it('works without using Path2D if needed', () => {
     const props = {
       strokeColor: { r: 12, g: 101, b: 20, a: 1 },

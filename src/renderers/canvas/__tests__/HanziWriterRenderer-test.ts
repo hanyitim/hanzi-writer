@@ -38,6 +38,8 @@ describe('HanziWriterRenderer', () => {
     const props: RenderStateObject = {
       options: {
         drawingWidth: 4,
+        strokeWidth: 2,
+        outlineWidth: 2,
         drawingFadeDuration: 400,
         drawingColor: { r: 255, g: 255, b: 0, a: 0.1 },
         strokeColor: { r: 255, g: 100, b: 10, a: 0.9 },
@@ -86,6 +88,8 @@ describe('HanziWriterRenderer', () => {
     const props: RenderStateObject = {
       options: {
         drawingWidth: 4,
+        strokeWidth: 2,
+        outlineWidth: 2,
         drawingFadeDuration: 400,
         drawingColor: { r: 255, g: 255, b: 0, a: 0.1 },
         strokeColor: { r: 255, g: 100, b: 10, a: 0.9 },
@@ -128,6 +132,8 @@ describe('HanziWriterRenderer', () => {
     const props: RenderStateObject = {
       options: {
         drawingWidth: 7,
+        strokeWidth: 2,
+        outlineWidth: 2,
         drawingFadeDuration: 400,
         drawingColor: { r: 255, g: 255, b: 0, a: 0.1 },
         strokeColor: { r: 255, g: 100, b: 10, a: 0.9 },

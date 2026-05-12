@@ -796,7 +796,7 @@ CanvasRenderingContext2D {
     },
     Object {
       "props": Object {
-        "value": 200,
+        "value": 2,
       },
       "transform": Array [
         -0.0390625,
@@ -1259,7 +1259,7 @@ CanvasRenderingContext2D {
     },
     Object {
       "props": Object {
-        "value": 200,
+        "value": 2,
       },
       "transform": Array [
         -0.0390625,
@@ -1692,7 +1692,7 @@ CanvasRenderingContext2D {
     },
     Object {
       "props": Object {
-        "value": 200,
+        "value": 2,
       },
       "transform": Array [
         -0.0390625,
@@ -2155,7 +2155,7 @@ CanvasRenderingContext2D {
     },
     Object {
       "props": Object {
-        "value": 200,
+        "value": 2,
       },
       "transform": Array [
         -0.0390625,

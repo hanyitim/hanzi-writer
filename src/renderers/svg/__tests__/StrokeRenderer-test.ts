@@ -42,4 +42,20 @@ describe('StrokeRenderer', () => {
 
     expect(maskPath).toMatchSnapshot();
   });
+
+  it('uses strokeWidth for svg stroke rendering', () => {
+    const props = {
+      strokeColor: { r: 12, g: 101, b: 20, a: 0.3 },
+      radicalColor: null,
+      strokeWidth: 14,
+      opacity: 0.7,
+      displayPortion: 0.4,
+    };
+
+    const renderer = new StrokeRenderer(char.strokes[0]);
+    renderer.mount(target);
+    renderer.render(props);
+
+    expect((target.svg.childNodes[1] as Element).getAttribute('stroke-width')).toBe('14');
+  });
 });

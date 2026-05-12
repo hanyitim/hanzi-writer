@@ -34,6 +34,35 @@ describe('CharacterRenderer', () => {
     expect(ctx.__getEvents()).toMatchSnapshot();
   });
 
+  it('uses strokeWidth for character stroke rendering', () => {
+    const props = {
+      strokeColor: { r: 120, g: 17, b: 101, a: 0.3 },
+      radicalColor: null,
+      strokeWidth: 12,
+      opacity: 0.7,
+      strokes: {
+        0: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+        1: {
+          opacity: 1,
+          displayPortion: 1,
+        },
+      },
+    };
+
+    const charRenderer = new CharacterRenderer(char);
+    charRenderer.render(ctx, props);
+
+    expect(ctx.__getEvents()).toContainEqual(
+      expect.objectContaining({
+        type: 'lineWidth',
+        props: expect.objectContaining({ value: 12 }),
+      }),
+    );
+  });
+
   it('skips rendering if opacity is close to 0', () => {
     const props = {
       strokeColor: { r: 101, g: 101, b: 101, a: 1 },
