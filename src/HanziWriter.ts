@@ -8,6 +8,7 @@ import defaultOptions from './defaultOptions';
 import LoadingManager from './LoadingManager';
 import * as characterActions from './characterActions';
 import { trim, colorStringToVals, selectIndex, fixIndex } from './utils';
+import { resolveWritingStyle } from './writingStyles';
 import Character from './models/Character';
 import HanziWriterRendererBase, {
   HanziWriterRendererConstructor,
@@ -474,6 +475,9 @@ export default class HanziWriter {
       ...defaultOptions,
       ...options,
     };
+    const resolvedWritingStyle = resolveWritingStyle(mergedOptions.writingStyle);
+
+    Object.assign(mergedOptions, resolvedWritingStyle);
 
     // backfill strokeAnimationSpeed if deprecated strokeAnimationDuration is provided instead
     if (options.strokeAnimationDuration && !options.strokeAnimationSpeed) {

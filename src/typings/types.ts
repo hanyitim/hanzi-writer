@@ -35,6 +35,25 @@ export type ColorOptions = {
   highlightCompleteColor: string | null;
 };
 
+export type WritingStylePreset =
+  | 'default'
+  | 'hardPenStandard'
+  | 'hardPenElegant'
+  | 'hardPenKids';
+
+export type WritingStyleOptions = {
+  preset?: WritingStylePreset;
+  strokeColor?: string;
+  radicalColor?: string | null;
+  highlightColor?: string;
+  outlineColor?: string;
+  drawingColor?: string;
+  highlightCompleteColor?: string | null;
+  drawingWidth?: number;
+  strokeWidth?: number;
+  outlineWidth?: number;
+};
+
 export type OnCompleteFunction = (res: { canceled: boolean }) => void;
 
 /** Creates a render target (e.g. svg, canvas) */
@@ -91,6 +110,8 @@ type BaseHanziWriterOptions = {
   showCharacter: boolean;
   /** Default: svg */
   renderer: 'svg' | 'canvas';
+  /** Default: default */
+  writingStyle: WritingStylePreset | WritingStyleOptions;
 
   // Animation options
 

@@ -8,6 +8,7 @@ const defaultOptions: HanziWriterOptions = {
   showOutline: true,
   showCharacter: true,
   renderer: 'svg',
+  writingStyle: 'default',
 
   // positioning options
 
