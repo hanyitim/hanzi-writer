@@ -9,6 +9,7 @@ type SvgCharacterRenderProps = {
   opacity: number;
   strokes: Record<number, StrokeRenderState>;
   strokeColor: ColorObject;
+  strokeWidth: number;
   radicalColor?: ColorObject | null;
 };
 
@@ -19,8 +20,10 @@ export default class CharacterRenderer {
   // set on mount()
   _group: SVGElement | SVGSVGElement | undefined;
 
-  constructor(character: Character) {
-    this._strokeRenderers = character.strokes.map((stroke) => new StrokeRenderer(stroke));
+  constructor(character: Character, strokeWidth = StrokeRenderer.STROKE_WIDTH) {
+    this._strokeRenderers = character.strokes.map(
+      (stroke) => new StrokeRenderer(stroke, strokeWidth),
+    );
   }
 
   mount(target: SVGRenderTarget) {
@@ -35,7 +38,7 @@ export default class CharacterRenderer {
     if (props === this._oldProps || !this._group) {
       return;
     }
-    const { opacity, strokes, strokeColor, radicalColor = null } = props;
+    const { opacity, strokes, strokeColor, strokeWidth, radicalColor = null } = props;
     if (opacity !== this._oldProps?.opacity) {
       this._group.style.opacity = opacity.toString();
       // MS browsers seem to have a bug where if SVG is set to display:none, it sometimes breaks.
@@ -52,6 +55,7 @@ export default class CharacterRenderer {
     const colorsChanged =
       !this._oldProps ||
       strokeColor !== this._oldProps.strokeColor ||
+      strokeWidth !== this._oldProps.strokeWidth ||
       radicalColor !== this._oldProps.radicalColor;
 
     if (colorsChanged || strokes !== this._oldProps?.strokes) {
@@ -66,6 +70,7 @@ export default class CharacterRenderer {
         this._strokeRenderers[i].render({
           strokeColor,
           radicalColor,
+          strokeWidth,
           opacity: strokes[i].opacity,
           displayPortion: strokes[i].displayPortion,
         });

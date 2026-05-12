@@ -4,11 +4,13 @@ import { ColorObject } from '../typings/types';
 export default class StrokeRendererBase {
   _pathLength: number;
   stroke: Stroke;
+  _strokeWidth: number;
   static STROKE_WIDTH = 200;
 
-  constructor(stroke: Stroke) {
+  constructor(stroke: Stroke, strokeWidth = StrokeRendererBase.STROKE_WIDTH) {
     this.stroke = stroke;
-    this._pathLength = stroke.getLength() + StrokeRendererBase.STROKE_WIDTH / 2;
+    this._strokeWidth = strokeWidth;
+    this._pathLength = stroke.getLength() + strokeWidth / 2;
   }
 
   _getStrokeDashoffset(displayPortion: number) {

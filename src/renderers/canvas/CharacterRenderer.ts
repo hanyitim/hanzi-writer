@@ -16,16 +16,18 @@ export default class CharacterRenderer {
       opacity: number;
       strokes: Record<number, StrokeRenderState>;
       strokeColor: ColorObject;
+      strokeWidth: number;
       radicalColor?: ColorObject | null;
     },
   ) {
     if (props.opacity < 0.05) return;
 
-    const { opacity, strokeColor, radicalColor, strokes } = props;
+    const { opacity, strokeColor, strokeWidth, radicalColor, strokes } = props;
 
     for (let i = 0; i < this._strokeRenderers.length; i++) {
       this._strokeRenderers[i].render(ctx, {
         strokeColor,
+        strokeWidth,
         radicalColor,
         opacity: strokes[i].opacity * opacity,
         displayPortion: strokes[i].displayPortion || 0,

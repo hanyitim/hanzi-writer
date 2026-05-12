@@ -12,8 +12,12 @@ export default class StrokeRenderer extends StrokeRendererBase {
   _path2D: Path2D | undefined;
   _pathCmd: ((ctx: CanvasRenderingContext2D) => void) | undefined;
 
-  constructor(stroke: Stroke, usePath2D = true) {
-    super(stroke);
+  constructor(
+    stroke: Stroke,
+    usePath2D = true,
+    strokeWidth = StrokeRendererBase.STROKE_WIDTH,
+  ) {
+    super(stroke, strokeWidth);
 
     if (usePath2D && Path2D) {
       this._path2D = new Path2D(this.stroke.path);
@@ -22,7 +26,7 @@ export default class StrokeRenderer extends StrokeRendererBase {
     }
     this._extendedMaskPoints = extendStart(
       this.stroke.points,
-      StrokeRendererBase.STROKE_WIDTH / 2,
+      strokeWidth / 2,
     );
   }
 
@@ -32,6 +36,7 @@ export default class StrokeRenderer extends StrokeRendererBase {
       opacity: number;
       strokeColor: ColorObject;
       radicalColor?: ColorObject | null;
+      strokeWidth: number;
       displayPortion: number;
     },
   ) {
@@ -56,7 +61,7 @@ export default class StrokeRenderer extends StrokeRendererBase {
     ctx.globalAlpha = props.opacity;
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = StrokeRendererBase.STROKE_WIDTH;
+    ctx.lineWidth = props.strokeWidth;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     // wechat sets dashOffset as a second param here. Should be harmless for browsers to add here too

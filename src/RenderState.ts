@@ -22,6 +22,8 @@ export type RenderStateObject = {
   options: {
     drawingFadeDuration: number;
     drawingWidth: number;
+    strokeWidth: number;
+    outlineWidth: number;
     drawingColor: ColorObject;
     strokeColor: ColorObject;
     outlineColor: ColorObject;
@@ -67,6 +69,7 @@ export type RenderStateOptions = {
   drawingColor: string;
   drawingFadeDuration: number;
   drawingWidth: number;
+  strokeWidth: number;
   outlineWidth: number;
   showCharacter: boolean;
   showOutline: boolean;
@@ -89,6 +92,8 @@ export default class RenderState {
       options: {
         drawingFadeDuration: options.drawingFadeDuration,
         drawingWidth: options.drawingWidth,
+        strokeWidth: options.strokeWidth,
+        outlineWidth: options.outlineWidth,
         drawingColor: colorStringToVals(options.drawingColor),
         strokeColor: colorStringToVals(options.strokeColor),
         outlineColor: colorStringToVals(options.outlineColor),

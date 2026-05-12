@@ -51,7 +51,9 @@ export default class HanziWriterRenderer
     const { outline, main, highlight } = props.character;
     const {
       outlineColor,
+      outlineWidth,
       strokeColor,
+      strokeWidth,
       radicalColor,
       highlightColor,
       drawingColor,
@@ -63,17 +65,20 @@ export default class HanziWriterRenderer
         opacity: outline.opacity,
         strokes: outline.strokes,
         strokeColor: outlineColor,
+        strokeWidth: outlineWidth,
       });
       this._mainCharRenderer.render(ctx, {
         opacity: main.opacity,
         strokes: main.strokes,
         strokeColor: strokeColor,
+        strokeWidth,
         radicalColor: radicalColor,
       });
       this._highlightCharRenderer.render(ctx, {
         opacity: highlight.opacity,
         strokes: highlight.strokes,
         strokeColor: highlightColor,
+        strokeWidth,
       });
 
       const userStrokes = props.userStrokes || {};

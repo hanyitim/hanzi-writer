@@ -6,11 +6,10 @@ import Stroke from '../../models/Stroke';
 import SVGRenderTarget from './RenderTarget';
 import { ColorObject } from '../../typings/types';
 
-const STROKE_WIDTH = 200;
-
 type StrokeRenderProps = {
   strokeColor: ColorObject;
   radicalColor: ColorObject | null;
+  strokeWidth: number;
   displayPortion: number;
   opacity: number;
 };
@@ -22,9 +21,11 @@ export default class StrokeRenderer extends StrokeRendererBase {
   _animationPath: SVGPathElement | undefined;
   _clip: SVGClipPathElement | undefined;
   _strokePath: SVGPathElement | undefined;
+  _extendedMaskPoints: ReturnType<typeof extendStart>;
 
-  constructor(stroke: Stroke) {
-    super(stroke);
+  constructor(stroke: Stroke, strokeWidth = StrokeRendererBase.STROKE_WIDTH) {
+    super(stroke, strokeWidth);
+    this._extendedMaskPoints = extendStart(this.stroke.points, strokeWidth / 2);
   }
 
   mount(target: SVGRenderTarget) {
@@ -38,11 +39,10 @@ export default class StrokeRenderer extends StrokeRendererBase {
     this._animationPath.style.opacity = '0';
     svg.attr(this._animationPath, 'clip-path', svg.urlIdRef(maskId));
 
-    const extendedMaskPoints = extendStart(this.stroke.points, STROKE_WIDTH / 2);
-    svg.attr(this._animationPath, 'd', getPathString(extendedMaskPoints));
+    svg.attr(this._animationPath, 'd', getPathString(this._extendedMaskPoints));
     svg.attrs(this._animationPath, {
       stroke: '#FFFFFF',
-      'stroke-width': STROKE_WIDTH.toString(),
+      'stroke-width': this._strokeWidth.toString(),
       fill: 'none',
       'stroke-linecap': 'round',
       'stroke-linejoin': 'miter',
@@ -71,6 +71,10 @@ export default class StrokeRenderer extends StrokeRendererBase {
     if (!this._oldProps || color !== this._getColor(this._oldProps)) {
       const { r, g, b, a } = color;
       svg.attrs(this._animationPath, { stroke: `rgba(${r},${g},${b},${a})` });
+    }
+
+    if (props.strokeWidth !== this._oldProps?.strokeWidth) {
+      svg.attr(this._animationPath, 'stroke-width', props.strokeWidth.toString());
     }
 
     if (props.opacity !== this._oldProps?.opacity) {
